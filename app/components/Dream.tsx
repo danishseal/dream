@@ -587,9 +587,14 @@ function AmountStep({
         <svg
           className="sim-chart"
           viewBox="0 0 510 88"
-          onPointerMove={onMove}
-          onPointerDown={onMove}
-          onPointerLeave={() => setHover(null)}
+          style={{ cursor: "ew-resize" }}
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            onMove(e);
+          }}
+          onPointerMove={(e) => {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) onMove(e);
+          }}
         >
           <defs>
             <linearGradient id="simG" x1="0" y1="0" x2="0" y2="1">
@@ -1047,7 +1052,7 @@ export default function Dream() {
 
         <div className={`bar ${step === 5 ? "gone" : ""} ${step > 0 ? "with-back" : ""}`}>
           <button type="button" className="back" onClick={back} aria-label="Back" tabIndex={step > 0 ? 0 : -1}>
-            <Arrow size={14} />
+            <Arrow size={18} />
           </button>
           <button type="button" className={`cta ${canNext ? "" : "idle"}`} onClick={next} disabled={!canNext}>
             <span key={step === 4 ? "print" : canNext ? "go" : "pick"} className="blur-in">

@@ -486,11 +486,12 @@ a:focus-visible {
 .bar.gone { opacity: 0; transform: translateX(-50%) translateY(10px); pointer-events: none; }
 .back {
   width: 0; height: 43px; margin-right: 0; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
-  background: rgba(14, 17, 23, 0.9); border: 0 solid rgba(255, 255, 255, 0.14); opacity: 0;
+  background: rgba(30, 32, 38, 0.92); border: 0 solid rgba(255, 255, 255, 0.2); opacity: 0; color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 18px rgba(0, 0, 0, 0.35);
   transition: width 0.45s cubic-bezier(0.3, 0.8, 0.2, 1), margin 0.45s cubic-bezier(0.3, 0.8, 0.2, 1), opacity 0.3s, background 0.2s;
 }
 .bar.with-back .back { width: 43px; margin-right: 11px; border-width: 1px; opacity: 1; }
-.back:hover { background: rgba(38, 44, 56, 0.95); }
+.back:hover { background: rgba(48, 51, 60, 0.96); }
 .cta {
   width: 361px; height: 43px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 9px;
   background: linear-gradient(180deg, #f3f0ea, #e0ddd6); color: #121316; font-size: 13.5px; font-weight: 600;
